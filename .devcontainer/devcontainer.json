@@ -1,0 +1,19 @@
+{
+  "name": "FOTNAITO Bot",
+  "image": "mcr.microsoft.com/devcontainers/python:3.11",
+  "features": {
+    "ghcr.io/devcontainers/features/docker-in-docker:2": {}
+  },
+  "postCreateCommand": "pip install -r requirements.txt",
+  "forwardPorts": [8000, 8080],
+  "portsAttributes": {
+    "8000": {
+      "label": "Bot API",
+      "onAutoForward": "notify"
+    },
+    "8080": {
+      "label": "Evolution API",
+      "onAutoForward": "notify"
+    }
+  }
+}
